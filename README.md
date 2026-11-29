@@ -37,7 +37,7 @@ Requiere Node 22 o superior.
 
 En [`samples`](samples) hay cuatro facturas inventadas, igual que las empresas y las personas que aparecen en ellas. Tres son PDF y la cuarta es una foto con ruido, girada y con una arruga. La de Limpezas Ría lleva a propósito un NIF con el carácter de control equivocado, para ver cómo lo detecta la revisión.
 
-Con esas cuatro facturas, Claude Haiku 5.5 leyó bien los 100 campos en dos pasadas seguidas. Cada PDF gastó unos 4.700 tokens de entrada y la foto unos 6.300, alrededor de una décima de céntimo de dólar por factura.
+Con esas cuatro facturas, Claude Haiku 5.5 leyó bien los 100 campos en dos pasadas seguidas. Cada PDF gastó unos 4.700 tokens de entrada, unos 0,06 céntimos de dólar, y la foto unos 6.300, una décima de céntimo.
 
 ## Dónde está cada cosa
 
