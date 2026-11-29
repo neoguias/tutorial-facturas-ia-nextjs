@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// Una factura recibida. Al subirla se guardan el documento, lo que leyó Claude y lo que
+// costó leerla. Los datos revisados se rellenan al guardarla, con los importes en céntimos.
+model Invoice {
+  id              Int           @id @default(autoincrement())
+  status          String        @default("review")
+  fileName        String
+  storedName      String
+  mimeType        String
+  model           String
+  inputTokens     Int
+  outputTokens    Int
+  durationMs      Int
+  extraction      Json
+  corrections     Json?
+  number          String?
+  issueDate       String?
+  operationDate   String?
+  issuerName      String?
+  issuerTaxId     String?
+  issuerAddress   String?
+  customerName    String?
+  customerTaxId   String?
+  customerAddress String?
+  taxBase         Int?
+  vatRate         Int?
+  vatAmount       Int?
+  total           Int?
+  reviewedAt      DateTime?
+  createdAt       DateTime      @default(now())
+  lines           InvoiceLine[]
+
+  @@unique([issuerTaxId, number])
+}
+
+model InvoiceLine {
+  id          Int     @id @default(autoincrement())
+  invoiceId   Int
+  invoice     Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  position    Int
+  description String
+  quantity    Float
+  unitPrice   Float
+  amount      Int
+}
