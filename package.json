@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "read": "tsx --env-file=.env scripts/read.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

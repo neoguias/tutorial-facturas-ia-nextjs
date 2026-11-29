@@ -25,6 +25,12 @@ npm run dev
 
 Pon tu clave de la API de Anthropic en `ANTHROPIC_API_KEY`, dentro de `.env`, y abre `http://localhost:3000`. El modelo es `claude-haiku-5-5`; puedes cambiarlo con `INVOICES_MODEL`. Los documentos subidos se guardan en `storage/invoices`, fuera de `public`.
 
+Para leer una factura desde la consola, sin pasar por la aplicación, y ver lo que devuelve Claude y lo que cuesta:
+
+```bash
+npm run read samples/limpezas-ria.pdf
+```
+
 Los tests no llaman a la API: sustituyen el SDK por un cliente falso con Vitest. Usan su propia base de datos, que se crea de cero antes de ejecutarlos:
 
 ```bash
@@ -48,6 +54,7 @@ Con esas cuatro facturas, Claude Haiku 5.5 leyó bien los 100 campos en dos pasa
 - [`lib/invoices.ts`](lib/invoices.ts): el paso de la respuesta al formulario, la comprobación de duplicados y el guardado en céntimos, con los campos que corrigió una persona.
 - [`app/actions.ts`](app/actions.ts): las Server Actions para leer, guardar y descartar una factura.
 - [`app/facturas/[id]`](app/facturas/[id]): la pantalla de revisión, su formulario y la ruta que sirve el documento.
+- [`scripts/read.mts`](scripts/read.mts): la lectura de una factura desde la consola.
 - [`prisma/schema.prisma`](prisma/schema.prisma): las facturas y sus líneas.
 - [`tests`](tests): los NIF, los importes, las comprobaciones, el lector con el SDK simulado y el guardado.
 
